@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>META GAME</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{background:#0a0a0f;color:#fff;font-family:-apple-system,sans-serif;overflow:hidden;height:100dvh;display:flex;flex-direction:column}
+.top{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.balance{display:flex;align-items:center;gap:8px;font-size:28px;font-weight:800}
+.balance img{width:32px;height:32px}
+.level{background:#1a1a24;padding:6px 14px;border-radius:20px;font-size:13px;color:#8b8ba7}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:0}
+.coin-wrap{position:relative;width:min(58vw,200px);height:min(58vw,200px);cursor:pointer;touch-action:manipulation}
+.coin{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 30px rgba(255,215,0,.4));transition:transform .07s}
+.coin:active{transform:scale(0.92)}
+.tap{color:#444;font-size:12px;letter-spacing:3px}
+.energy{padding:10px 20px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.bar{flex:1;height:8px;background:#1a1a24;border-radius:10px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#ffd700,#ff8c00);width:100%;transition:width .2s}
+.menu{height:72px;flex-shrink:0;background:#12121a;border-top:1px solid #222;display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
+.item{display:flex;flex-direction:column;align-items:center;gap:3px;color:#555;font-size:10px;padding:8px 18px;border-radius:14px}
+.item.active{color:#fff;background:#1e1e2e}
+.item b{font-size:20px;font-weight:normal}
+.page{display:none;flex:1;overflow-y:auto;padding:16px 20px 90px}
+.page.active{display:flex;flex-direction:column}
+.card{background:#15151f;border:1px solid #222;border-radius:16px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.btn{background:linear-gradient(135deg,#ffd700,#ff8c00);color:#000;border:0;padding:9px 16px;border-radius:10px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"><div class="balance"><img src="coin.png" onerror="this.src='https://i.imgur.com/8QmQh6N.png'"><span id="c">0</span></div><div class="level">LVL <span id="lvl">1</span></div></div>
+
+<div id="p-game" class="page active"><div class="center"><div class="coin-wrap" id="coin"><img src="coin.png" class="coin" onerror="this.src='https://i.imgur.com/8QmQh6N.png'"></div><div class="tap">TAP TO EARN</div></div><div class="energy"><span>⚡</span><div class="bar"><div class="fill" id="fill"></div></div><span id="eTxt" style="font-size:13px">1000/1000</span></div></div>
+
+<div id="p-shop" class="page"><h3 style="margin-bottom:14px">🛒 Магазин</h3><div class="card"><div><b>⚡ Мультитап</b><br><small style="color:#777">+1 к тапу</small></div><button class="btn" onclick="buy(100)">100</button></div><div class="card"><div><b>🤖 Авто-бот</b><br><small style="color:#777">Фармит сам</small></div><button class="btn" onclick="buy(500)">500</button></div><div class="card"><div><b>🔋 Батарея</b><br><small style="color:#777">+500 энергии</small></div><button class="btn" onclick="buy(300)">300</button></div></div>
+
+<div id="p-friends" class="page"><h3 style="margin-bottom:14px">👥 Друзья</h3><div class="card" style="flex-direction:column;align-items:stretch;gap:8px"><b>10% с каждого друга</b><code style="background:#000;padding:8px;border-radius:8px;font-size:11px;word-break:break-all">https://t.me/MiniVersePlayBot</code><button class="btn" style="width:100%" onclick="navigator.clipboard.writeText('https://t.me/MiniVersePlayBot')">Копировать</button></div></div>
+
+<div id="p-tasks" class="page"><h3 style="margin-bottom:14px">✅ Задания</h3><div class="card"><div><b>📢 Подписка</b><br><small style="color:#777">+1000</small></div><button class="btn" onclick="claim(this,1000)">Взять</button></div><div class="card"><div><b>💬 Чат</b><br><small style="color:#777">+1000</small></div><button class="btn" onclick="claim(this,1000)">Взять</button></div></div>
+
+<div class="menu"><div class="item active" onclick="nav('game',this)"><b>🪙</b>Игра</div><div class="item" onclick="nav('shop',this)"><b>🛒</b>Магазин</div><div class="item" onclick="nav('friends',this)"><b>👥</b>Друзья</div><div class="item" onclick="nav('tasks',this)"><b>✅</b>Задания</div></div>
+
+<script>
+const tg=Telegram.WebApp;tg.ready();tg.expand();document.documentElement.style.height=tg.viewportHeight+'px';
+let coins=+localStorage.getItem('coins')||0, energy=+localStorage.getItem('energy')||1000, maxE=+localStorage.getItem('maxE')||1000;
+const cEl=document.getElementById('c'),lvlEl=document.getElementById('lvl'),fill=document.getElementById('fill'),eTxt=document.getElementById('eTxt'),coin=document.getElementById('coin');
+function upd(){cEl.textContent=coins.toLocaleString();lvlEl.textContent=Math.floor(coins/1000)+1;fill.style.width=(energy/maxE*100)+'%';eTxt.textContent=energy+'/'+maxE;localStorage.setItem('coins',coins);localStorage.setItem('energy',energy);localStorage.setItem('maxE',maxE)} upd();
+function nav(n,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p-'+n).classList.add('active');document.querySelectorAll('.item').forEach(i=>i.classList.remove('active'));el.classList.add('active');tg.HapticFeedback.selectionChanged()}
+function tapFn(e){e.preventDefault();if(energy<=0){tg.HapticFeedback.notificationOccurred('error');return}coins++;energy--;upd();tg.HapticFeedback.impactOccurred('light');const d=document.createElement('div');d.textContent='+1';d.style.cssText='position:absolute;left:50%;top:20%;color:#ffd700;font-weight:800;animation:up .6s forwards;pointer-events:none';coin.appendChild(d);setTimeout(()=>d.remove(),600)}
+coin.addEventListener('touchstart',tapFn,{passive:false});coin.addEventListener('click',tapFn);
+setInterval(()=>{if(energy<maxE){energy++;upd()}},1200);
+function buy(p){if(coins>=p){coins-=p;upd();tg.HapticFeedback.notificationOccurred('success')}else tg.showAlert('Мало монет!')}
+function claim(b,r){coins+=r;upd();b.textContent='✓';b.disabled=true}
+</script>
+<style>@keyframes up{to{transform:translate(-50%,-70px) scale(1.4);opacity:0}}</style>
+</body>
+</html>
