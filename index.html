@@ -1,5 +1,16 @@
-<!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<style>
+html, body { touch-action: manipulation; user-select: none; -webkit-user-select: none; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; outline: none; }
+button { touch-action: manipulation; }
+</style>
+<script>
+document.addEventListener('touchend', function(e){
+ let now = Date.now();
+ if(now - (window.lastTap||0) < 300) e.preventDefault();
+ window.lastTap = now;
+}, false);
+</script>
 <style>
 *{ -webkit-tap-highlight-color: transparent; outline: none; box-sizing:border-box}
 body{margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;user-select:none;-webkit-user-select:none}
