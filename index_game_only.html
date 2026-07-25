@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{ -webkit-tap-highlight-color: transparent; outline: none; }
+body{margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;user-select:none}
+.phone{width:393px;height:680px;background:#000;position:relative;display:flex;flex-direction:column;align-items:center;padding:10px 20px 80px 20px;border-radius:40px;overflow:hidden}
+.top{display:flex;justify-content:space-between;width:100%;align-items:center}
+.top img{height:22px}
+.bal{color:#fff;font-weight:800;font-size:18px}
+.energy{margin-top:60px;text-align:center;color:#aaa}
+.energy b{color:#fff}
+.progress{width:320px;height:6px;background:#222;border-radius:10px;margin-top:8px;overflow:hidden}
+.fill{height:100%;background:#FFC700;width:100%;transition:.2s}
+.coin-wrap{margin-top:40px;width:320px;height:320px;display:flex;align-items:center;justify-content:center;position:relative}
+.coin-img{width:280px;height:280px;background:radial-gradient(circle at 30% 30%, #FFD700, #FFA500);border-radius:50%;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 35px rgba(255,199,0,.8));border:12px solid #fff;box-shadow:0 0 0 8px #FFC700, 0 0 40px rgba(255,199,0,.9);transition:transform 0.07s;cursor:pointer}
+.coin-img:active{transform:scale(0.92)}
+.coin-inner{color:#fff;font-weight:900;font-size:52px;letter-spacing:2px;text-shadow:0 2px 10px rgba(0,0,0,.3);user-select:none;-webkit-user-select:none;pointer-events:none}.nav{position:absolute;bottom:15px;width:360px}.nav img{width:100%}
+.float{position:absolute;color:#fff;font-weight:900;font-size:26px;animation:fly .7s forwards;pointer-events:none;text-shadow:0 2px 10px #000}
+@keyframes fly{to{transform:translateY(-110px);opacity:0}}
+</style>
+</head><body>
+<div class="phone">
+<div class="top"><img src="layer_2_logo_1.png"><div class="bal" id="bal">0 MNVR</div></div>
+<div class="energy"><div>⚡ <b id="en">1500</b> / 1500</div><div class="progress"><div class="fill" id="prog"></div></div></div>
+<div class="coin-wrap" id="wrap"><div class="coin-img" id="coin"><div class="coin-inner">MNVR</div></div></div>
+<div class="nav"><img src="layer_5_nav_1.png"></div>
+</div>
+<script>
+let b=0,e=1500,m=1500;
+const bal=document.getElementById('bal'),en=document.getElementById('en'),prog=document.getElementById('prog'),coin=document.getElementById('coin'),wrap=document.getElementById('wrap');
+coin.addEventListener('pointerdown',ev=>{
+ if(e<=0)return;
+ b++;e--; bal.textContent=b+' MNVR'; en.textContent=e; prog.style.width=(e/m*100)+'%';
+ let f=document.createElement('div');f.className='float';f.textContent='+1';
+ let r=wrap.getBoundingClientRect(); f.style.left=(ev.clientX-r.left)+'px'; f.style.top=(ev.clientY-r.top)+'px';
+ wrap.appendChild(f); setTimeout(()=>f.remove(),700);
+});
+setInterval(()=>{if(e<m){e++;en.textContent=e;prog.style.width=(e/m*100)+'%'}},1300);
+</script>
+</body></html>

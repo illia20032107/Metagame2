@@ -1,67 +1,78 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>MetaGame</title>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
-body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;overflow:hidden;height:100dvh;display:flex;flex-direction:column}
-.top{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
-.balance{display:flex;align-items:center;gap:8px;font-size:26px;font-weight:800;letter-spacing:-0.5px}
-.balance img{width:28px;height:28px}
-.lvl{background:#1a1a1a;color:#666;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600}
-.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:0;padding-bottom:100px}
-.coin-wrap{position:relative;width:min(60vw,210px);height:min(60vw,210px);cursor:pointer;touch-action:manipulation}
-.coin{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 40px rgba(255,215,0,.35));transition:transform .08s}
-.coin:active{transform:scale(0.93)}
-.tap{color:#333;font-size:11px;letter-spacing:3px;font-weight:600}
-.energy{position:absolute;bottom:100px;left:20px;right:20px;display:flex;align-items:center;gap:10px;flex-shrink:0;background:#111;border-radius:12px;padding:10px 14px;border:1px solid #1a1a1a}
-.bar{flex:1;height:6px;background:#1e1e1e;border-radius:10px;overflow:hidden}
-.fill{height:100%;background:#ffd700;width:100%;transition:width .2s;border-radius:10px}
-
-/* НОВАЯ ПАНЕЛЬ КАК НА ФОТО */
-.menu-wrap{position:fixed;bottom:20px;left:16px;right:16px;z-index:100;display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
-.menu{background:#1c1c1e;border:1px solid #2c2c2e;border-radius:28px;display:flex;justify-content:space-around;align-items:center;width:100%;max-width:380px;padding:10px 6px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-.item{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;color:#5a5a5e;font-size:12px;font-weight:500;padding:8px 0;border-radius:18px;transition:.2s;position:relative;cursor:pointer}
-.item.active{color:#fff}
-.item svg{width:26px;height:26px;opacity:.6;transition:.2s}
-.item.active svg{opacity:1;filter:drop-shadow(0 0 8px rgba(255,255,255,.3))}
-.item .dot{position:absolute;top:6px;right:28px;width:9px;height:9px;background:#ffcc00;border-radius:50%;box-shadow:0 0 10px #ffcc00;display:none}
-.item.active .dot{display:block}
-.page{display:none;flex:1;overflow-y:auto;padding:16px 20px 130px}
-.page.active{display:flex;flex-direction:column}
-.card{background:#151515;border:1px solid #222;border-radius:16px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.btn{background:#fff;color:#000;border:0;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px}
+*{ -webkit-tap-highlight-color: transparent; outline: none; box-sizing:border-box}
+body{margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;user-select:none;-webkit-user-select:none}
+.phone{width:393px;height:680px;background:#000;position:relative;display:flex;flex-direction:column;align-items:center;padding:10px 20px 80px 20px;border-radius:40px;overflow:hidden}
+.top{display:flex;justify-content:space-between;width:100%;align-items:center}
+.top img{height:22px}
+.bal{color:#fff;font-weight:800;font-size:18px}
+.energy{margin-top:20px;text-align:center;color:#aaa}
+.energy b{color:#fff}
+.progress{width:320px;height:6px;background:#222;border-radius:10px;margin-top:8px;overflow:hidden}
+.fill{height:100%;background:#FFC700;width:100%;transition:.2s}
+.coin-wrap{margin-top:30px;width:320px;height:320px;display:flex;align-items:center;justify-content:center;position:relative}
+.coin-img{width:270px;height:270px;background:radial-gradient(circle at 30% 30%, #FFD700, #FFA500);border-radius:50%;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 35px rgba(255,199,0,.8));border:10px solid #fff;box-shadow:0 0 0 7px #FFC700, 0 0 40px rgba(255,199,0,.9);transition:transform 0.07s;cursor:pointer;user-select:none;-webkit-user-select:none}
+.coin-img:active{transform:scale(0.92)}
+.coin-inner{color:#fff;font-weight:900;font-size:62px;letter-spacing:2px;pointer-events:none;user-select:none;-webkit-user-select:none;text-shadow:0 2px 15px rgba(0,0,0,.5)}
+.nav{position:absolute;bottom:10px;width:360px;display:flex;background:#111;border-radius:20px;padding:6px;gap:6px}
+.nav button{flex:1;background:transparent;color:#666;border:none;padding:12px;border-radius:14px;font-weight:700;cursor:pointer;font-size:13px}
+.nav button.active{background:#222;color:#fff}
+.float{position:absolute;color:#fff;font-weight:900;font-size:26px;animation:fly .7s forwards;pointer-events:none;text-shadow:0 2px 10px #000}
+@keyframes fly{to{transform:translateY(-110px);opacity:0}}
+.screen{display:none;width:100%;flex-direction:column;gap:12px;margin-top:20px;overflow-y:auto;max-height:460px;padding-bottom:20px}
+.screen.active{display:flex}
+.card{background:#151515;border:1px solid #222;border-radius:18px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.card h3{margin:0;color:#fff;font-size:15px}
+.card p{margin:4px 0 0 0;color:#888;font-size:12px}
+.card button{background:#FFC700;color:#000;border:none;padding:8px 14px;border-radius:10px;font-weight:800;cursor:pointer}
+.card button:disabled{background:#333;color:#666}
+.boost{margin-top:15px;width:100%;background:#222;color:#fff;border:1px solid #333;padding:12px;border-radius:14px;font-weight:700;cursor:pointer}
 </style>
-</head>
-<body>
-<div class="top"><div class="balance"><img src="coin.png" onerror="this.src='https://i.imgur.com/8QmQh6N.png'"><span id="c">0</span></div><div class="lvl">LVL <span id="lvl">1</span></div></div>
-
-<div id="p-game" class="page active"><div class="center"><div class="coin-wrap" id="coin"><img src="coin.png" class="coin" onerror="this.src='https://i.imgur.com/8QmQh6N.png'"></div><div class="tap">TAP TO EARN</div></div><div class="energy"><span style="font-size:14px">⚡</span><div class="bar"><div class="fill" id="fill"></div></div><span id="eTxt" style="font-size:12px;color:#666">1000/1000</span></div></div>
-
-<div id="p-shop" class="page"><h3 style="margin-bottom:14px">✨ Улучшения</h3><div class="card"><div><b>⚡ Мультитап x2</b><br><small style="color:#666">+1 монета за тап</small></div><button class="btn" onclick="buy(100)">100</button></div><div class="card"><div><b>🤖 Авто-бот</b><br><small style="color:#666">Фармит пока ты оффлайн</small></div><button class="btn" onclick="buy(500)">500</button></div><div class="card"><div><b>🔋 Батарея +500</b><br><small style="color:#666">Больше энергии</small></div><button class="btn" onclick="buy(300)">300</button></div></div>
-
-<div id="p-ref" class="page"><h3 style="margin-bottom:14px">👥 Рефералы</h3><div class="card" style="flex-direction:column;align-items:stretch;gap:10px"><b>Приглашай друзей — 10% с их фарма</b><code style="background:#000;padding:10px;border-radius:10px;font-size:11px;word-break:break-all;border:1px solid #222">https://t.me/MiniVersePlayBot?start=ref</code><button class="btn" style="width:100%;background:#ffd700" onclick="tg.showAlert('Ссылка скопирована!')">Копировать ссылку</button></div></div>
-
-<div class="menu-wrap"><div class="menu">
-  <div class="item" onclick="nav('shop',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 4.1L18 9l-4.1 1.9L12 15l-1.9-4.1L6 9l4.1-1.9L12 3z"/><path d="M19 5v3M20.5 6.5h-3M6 14v1M6.5 14.5H5"/></svg>Улучшения</div>
-  <div class="item active" onclick="nav('game',this)"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 11V9a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M6 11a4 4 0 0 0-2 3.5A3.5 3.5 0 0 0 7.5 18H8a1 1 0 0 0 1-1v-4H6z"/><path d="M18 11a4 4 0 0 1 2 3.5A3.5 3.5 0 0 1 16.5 18H16a1 1 0 0 1-1-1v-4h3z"/><circle cx="9" cy="13" r="0.8" fill="currentColor"/><circle cx="15" cy="13" r="0.8" fill="currentColor"/><path d="M9 15l1 1 1-1"/><path d="M14 14h2M15 13v2"/></svg>Играть</div>
-  <div class="item" onclick="nav('ref',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="3"/><path d="M2 20a6 6 0 0 1 12 0"/><circle cx="16" cy="9" r="2.5"/><path d="M18.5 20a4.5 4.5 0 0 0 3.5-2"/></svg>Рефералы</div>
-</div></div>
-
+</head><body>
+<div class="phone">
+<div class="top"><img src="layer_2_logo_1.png"><div class="bal" id="bal">73 MNVR</div></div>
+<div class="screen active" id="gameScreen" style="align-items:center">
+<div class="energy"><div>⚡ <b id="en">1485</b> / <span id="maxEn">1500</span></div><div class="progress"><div class="fill" id="prog"></div></div></div>
+<div class="coin-wrap" id="wrap"><div class="coin-img" id="coin"><div class="coin-inner">MNVR</div></div></div>
+<button class="boost" onclick="restoreEnergy()">⚡ Восстановить энергию</button>
+</div>
+<div class="screen" id="shopScreen">
+<div class="card"><div><h3>👆 Мультитап</h3><p>Уровень <span id="tapLvl">1</span> | +<span id="tapVal">1</span> за клик</p></div><button id="buyTap" onclick="buyTap()">100 MNVR</button></div>
+<div class="card"><div><h3>🔋 Лимит энергии</h3><p>Уровень <span id="enLvl">1</span> | +500 энергии</p></div><button id="buyEn" onclick="buyEn()">200 MNVR</button></div>
+<div class="card"><div><h3>🤖 Авто-бот</h3><p>Кликает сам 1/сек</p></div><button id="buyBot" onclick="buyBot()">1000 MNVR</button></div>
+</div>
+<div class="nav">
+<button id="btnShop" onclick="showScreen('shop')">Улучшения</button>
+<button id="btnGame" class="active" onclick="showScreen('game')">Играть</button>
+<button>Рефералы</button>
+</div>
+</div>
 <script>
-const tg=Telegram.WebApp;tg.ready();tg.expand();tg.enableClosingConfirmation();
-let coins=+localStorage.getItem('coins')||0, energy=+localStorage.getItem('energy')||1000, maxE=+localStorage.getItem('maxE')||1000;
-const cEl=document.getElementById('c'),lvlEl=document.getElementById('lvl'),fill=document.getElementById('fill'),eTxt=document.getElementById('eTxt'),coin=document.getElementById('coin');
-function upd(){cEl.textContent=coins.toLocaleString();lvlEl.textContent=Math.floor(coins/1000)+1;fill.style.width=(energy/maxE*100)+'%';eTxt.textContent=energy+'/'+maxE;localStorage.setItem('coins',coins);localStorage.setItem('energy',energy);localStorage.setItem('maxE',maxE)} upd();
-function nav(n,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p-'+n).classList.add('active');document.querySelectorAll('.item').forEach(i=>i.classList.remove('active'));el.classList.add('active');tg.HapticFeedback.selectionChanged()}
-function tapFn(e){e.preventDefault();if(energy<=0){tg.HapticFeedback.notificationOccurred('error');return}coins++;energy--;upd();tg.HapticFeedback.impactOccurred('light');const d=document.createElement('div');d.textContent='+1';d.style.cssText='position:absolute;left:50%;top:15%;color:#ffd700;font-weight:800;animation:up .6s forwards;pointer-events:none;z-index:10';coin.appendChild(d);setTimeout(()=>d.remove(),600)}
-coin.addEventListener('touchstart',tapFn,{passive:false});coin.addEventListener('click',tapFn);
-setInterval(()=>{if(energy<maxE){energy++;upd()}},1300);
-function buy(p){if(coins>=p){coins-=p;upd();tg.HapticFeedback.notificationOccurred('success')}else tg.showAlert('Недостаточно монет!')}
+document.addEventListener('selectstart', e => e.preventDefault());
+let b=73,e=1485,m=1500,tap=1,tapLvl=1,enLvl=1,bot=false;
+const bal=document.getElementById('bal'),enEl=document.getElementById('en'),maxEnEl=document.getElementById('maxEn'),prog=document.getElementById('prog'),coin=document.getElementById('coin'),wrap=document.getElementById('wrap');
+function upd(){bal.textContent=b+' MNVR'; enEl.textContent=e; maxEnEl.textContent=m; prog.style.width=(e/m*100)+'%'; document.getElementById('tapLvl').textContent=tapLvl; document.getElementById('tapVal').textContent=tap; document.getElementById('enLvl').textContent=enLvl;}
+coin.addEventListener('pointerdown',ev=>{
+ if(e<=0)return;
+ b+=tap; e-=1; upd();
+ let f=document.createElement('div');f.className='float';f.textContent='+'+tap;
+ let r=wrap.getBoundingClientRect(); f.style.left=(ev.clientX-r.left)+'px'; f.style.top=(ev.clientY-r.top)+'px';
+ wrap.appendChild(f); setTimeout(()=>f.remove(),700);
+});
+setInterval(()=>{if(e<m){e++;upd()}},1200);
+function showScreen(s){
+ document.getElementById('gameScreen').classList.remove('active');
+ document.getElementById('shopScreen').classList.remove('active');
+ document.getElementById('btnGame').classList.remove('active');
+ document.getElementById('btnShop').classList.remove('active');
+ if(s==='game'){document.getElementById('gameScreen').classList.add('active');document.getElementById('btnGame').classList.add('active');}
+ else{document.getElementById('shopScreen').classList.add('active');document.getElementById('btnShop').classList.add('active');}
+}
+function buyTap(){if(b>=100*tapLvl){b-=100*tapLvl;tap++;tapLvl++;document.getElementById('buyTap').textContent=100*tapLvl+' MNVR';upd()}}
+function buyEn(){if(b>=200*enLvl){b-=200*enLvl;m+=500;enLvl++;e=m;document.getElementById('buyEn').textContent=200*enLvl+' MNVR';upd()}}
+function buyBot(){if(b>=1000 && !bot){b-=1000;bot=true;document.getElementById('buyBot').textContent='Куплено';document.getElementById('buyBot').disabled=true;setInterval(()=>{if(e>0){b+=tap;e--;upd()}},1000);upd()}}
+function restoreEnergy(){e=m;upd()}
+upd();
 </script>
-<style>@keyframes up{to{transform:translate(-50%,-70px) scale(1.4);opacity:0}}</style>
-</body>
-</html>
+</body></html>
